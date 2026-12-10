@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1, scalar matrices A₀ = [0] and A₁ = [1] give dimension 1, and the required trace for the letter 1 excludes dimension zero.",
+      "clause": "positive-orders-and-exact-minimum",
+      "conclusion": "The two conjuncts say that the candidate n / 2 + 1 is a feasible dimension and that it is at most each feasible dimension. This characterizes the minimum.",
+      "definitions": "Definition 5 on p. 5 takes the minimum over dimensions admitting a TI periodic representation of the normalized W-state defined by (7).",
+      "dependencies": "The minimum interpretation uses Definition 5 and the trace predicate above the target. Natural-number division by two gives the required floor.",
+      "hypotheses": "The target fixes the normalized W-state for each positive n and uses the same periodic representation condition throughout both conjuncts.",
+      "nonvacuity": "The candidate-size existential requires an actual pair of matrices at every positive n. Theorem 1 gives attainment and the scalar pair also handles n = 1.",
+      "quantifiers": "The question ranges over every positive integer n. Lean quantifies over Nat and guards the two obligations by 0 < n.",
+      "scope_and_credit": "Klimov, Sengupta and Biamonte pose the universal equality in §4, Problem 4, and state the lower-bound conjecture after Theorem 1 on p. 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A length-one product is a single matrix. Fin indices start at zero and preserve the order of the paper’s positions 1 through n.",
+      "clause": "ordered-periodic-traces",
+      "conclusion": "Matrix.trace of List.ofFn followed by List.prod is the trace of the ordered product in (5). The trace imposes the periodic contraction.",
+      "definitions": "A : Fin 2 → Matrix (Fin d) (Fin d) ℂ is one ordered pair of complex square matrices. Each word uses this pair at every site.",
+      "dependencies": "The representations use complex matrices, ordered list multiplication, and matrix trace. Equations (5) and (8) determine how these operations encode coefficients.",
+      "hypotheses": "Word entries are exactly 0 and 1. The same two matrices of common size d are selected by those entries at every position.",
+      "nonvacuity": "Finite binary words include a word with a single 1 at every positive length. The quantifier checks its trace as well as each zero-amplitude word.",
+      "quantifiers": "For a fixed pair A, Definition 2 requires the trace identity for every binary word of length n. Lean quantifies over all maps Fin n → Fin 2.",
+      "scope_and_credit": "Definition 2 and Eq. (5) on p. 4 are the authors’ site-independent periodic condition. The scaled-matrix-unit class studied later has additional restrictions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero word is in the zero branch. For n = 1 the letter 1 is in the weight-one branch, which has trace 1.",
+      "clause": "normalized-weight-one-amplitudes",
+      "conclusion": "The conditional sets the trace to the real reciprocal cast into ℂ when the weight equals one and to zero for all other weights.",
+      "definitions": "Definition 3 and Eq. (7) put coefficient 1/√n on each computational basis vector of weight one. Definition 4 and Eq. (8) translate this to traces.",
+      "dependencies": "Finite summation produces the natural-number word weight. Real.sqrt and the real-to-complex cast implement the normalized amplitude in Eq. (8).",
+      "hypotheses": "The outer target requires positive n, so the real square root in the normalizing factor is strictly positive. Each letter is interpreted as a natural number.",
+      "nonvacuity": "For n > 0 a word of weight one demands a nonzero trace, excluding the empty matrix case. Zero- and higher-weight words are tested by the second branch.",
+      "quantifiers": "The piecewise right-hand side applies to each binary word. Summing its entries over Fin n gives its weight in both the paper and Lean.",
+      "scope_and_credit": "The authors give this normalized definition on p. 5. Their Remark 1 and Proposition 1 explain how scaling a pair recovers the normalized state at the same dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size ⌊n/2⌋+1 is positive for every allowed n. At n = 1 the scalar witness explicitly fills the first case.",
+      "clause": "attainment-at-candidate-size",
+      "conclusion": "The left conjunct requires a witness of size exactly ⌊n/2⌋+1, giving feasibility of that dimension in Definition 5.",
+      "definitions": "Both matrix indices are Fin (n / 2 + 1), which fixes the bond dimension to the proposed minimum. Natural division implements the floor.",
+      "dependencies": "Theorem 1 on pp. 7–9 supplies source evidence of attainment. The Lean target expresses attainment using only the same trace predicate and matrix index types.",
+      "hypotheses": "Attainment is in the class of complex, site-independent TI MPS representations with periodic boundary conditions and the normalized amplitudes.",
+      "nonvacuity": "Theorem 1 exhibits a pair at the candidate dimension and gives its normalized form. At the first order the stated scalar witness makes feasibility explicit.",
+      "quantifiers": "For each positive n the left conjunct permits its own pair A and requires that pair to satisfy the trace condition on every word of that length.",
+      "scope_and_credit": "The authors prove feasibility in Theorem 1. Problem 4 asks if this size is optimal, which also requires the universal lower-bound conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean permits d = 0 syntactically. At positive n the weight-one trace condition excludes that case, since the empty matrix has zero trace.",
+      "clause": "lower-bound-for-every-representation",
+      "conclusion": "The comparison ⌊n/2⌋+1 ≤ d excludes smaller feasible dimensions. Together with attainment it states the exact minimum conjectured in Problem 4.",
+      "definitions": "A feasible d is a dimension with a pair realizing all amplitudes. The required order comparison is between this d and ⌊n/2⌋+1.",
+      "dependencies": "The lower bound uses natural division and the same periodic trace predicate as attainment. The pinned Trureturing declaration is evidence about the negation.",
+      "hypotheses": "All representations in this class are tested, with no matrix sparsity or scaled-unit condition. The trace predicate supplies the antecedent.",
+      "nonvacuity": "The conjectured size is feasible by Theorem 1 and the fixed upstream result gives another feasible size 3 at n = 7, where the proposed lower bound is 4.",
+      "quantifiers": "For each positive n the right conjunct quantifies over every natural d and every pair A of complex d-by-d matrices satisfying the trace predicate.",
+      "scope_and_credit": "The authors assert the lower bound as a conjecture on p. 9. Trureturing’s result refutes it at n = 7. The explicit n = 6 subquestion has its own scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5ef15ed833be7a2d8ec2030a6fdea9525d177d57e110da2a7c1ee05912dfc125",
+  "repository": "lean4human/L4H-20261210-201026-CFE3-KlimovWStateTIMPSBondDimension",
+  "reviewer_operation": "site-review-ptORKyroLUghHEcnxF-cHNpf72mH43whtA7zgL-dEtI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript asks the universal equality in §4 p. 17, Problem 4, and states both minimum obligations. I checked the earlier conjecture in §3 p. 9, Definitions 2–5 and Eqs. (5), (7) and (8), and Theorem 1. The five clauses cover positive lengths, the site-independent periodic representation, every normalized W-state amplitude, existence at the candidate dimension, and the lower bound across all representations. The final n = 6 question has independent wording in Problem 4. The registered proposition has the affirmative direction of the universal equality, which the pinned Trureturing counterexample at n = 7 refutes.",
+  "source_digest": "a4e761ff3d94bb96d329532399676bd405a8ec298fc1a5339be9199a4215d179",
+  "target_id": "proposition"
+}

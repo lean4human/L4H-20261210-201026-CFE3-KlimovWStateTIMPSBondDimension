@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, is $d(n)=\\lfloor n/2\\rfloor+1$, where $d(n)$ is the least bond dimension of a translation-invariant matrix product state representation of the normalized $n$-qubit W-state with periodic boundary conditions?",
+      "id": "positive-orders-and-exact-minimum",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    (∃ A : Fin 2 → Matrix (Fin (n / 2 + 1)) (Fin (n / 2 + 1)) ℂ,\n      klimovWStateTIMPS n (n / 2 + 1) A) ∧\n    (∀ (d : ℕ) (A : Fin 2 → Matrix (Fin d) (Fin d) ℂ),\n      klimovWStateTIMPS n d A → n / 2 + 1 ≤ d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A representation of bond dimension $d$ uses the same two complex $d\\times d$ matrices $A_0,A_1$ at all sites. For every word $(i_1,\\ldots,i_n)\\in\\{0,1\\}^n$, its coefficient in the computational basis is the trace of the matrix product in word order.",
+      "id": "ordered-periodic-traces",
+      "lean_fragment": "def klimovWStateTIMPS (n d : ℕ) (A : Fin 2 → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ w : Fin n → Fin 2, Matrix.trace (List.ofFn fun i => A (w i)).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every word $(i_1,\\ldots,i_n)\\in\\{0,1\\}^n$, its coefficient in the computational basis is the trace of the matrix product in word order. For the normalized W-state the condition is\n\n$$\n\\operatorname{Tr}(A_{i_1}\\cdots A_{i_n})=\\begin{cases}1/\\sqrt{n},&\\text{if }\\sum_{j=1}^n i_j=1,\\\\0,&\\text{otherwise.}\\end{cases}\n$$",
+      "id": "normalized-weight-one-amplitudes",
+      "lean_fragment": "∀ w : Fin n → Fin 2, Matrix.trace (List.ofFn fun i => A (w i)).prod =\n    if ∑ i, (w i : ℕ) = 1 then ((1 / Real.sqrt n : ℝ) : ℂ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This equality requires both attainment at $\\lfloor n/2\\rfloor+1$",
+      "id": "attainment-at-candidate-size",
+      "lean_fragment": "(∃ A : Fin 2 → Matrix (Fin (n / 2 + 1)) (Fin (n / 2 + 1)) ℂ,\n      klimovWStateTIMPS n (n / 2 + 1) A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the lower bound $d\\ge\\lfloor n/2\\rfloor+1$ for every such representation of bond dimension $d$.",
+      "id": "lower-bound-for-every-representation",
+      "lean_fragment": "(∀ (d : ℕ) (A : Fin 2 → Matrix (Fin d) (Fin d) ℂ),\n      klimovWStateTIMPS n d A → n / 2 + 1 ≤ d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-876f3538714c85674bc7289022012a3bbd326318",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the authors’ universal equality by requiring attainment at the proposed dimension and a lower bound for all feasible pairs.",
+      "credit": "Petr Klimov, Richik Sengupta and Jacob Biamonte give attainment in Theorem 1 and pose the equality in Problem 4. The pinned Trureturing result supplies the seven-qubit counterexample.",
+      "motivation": "The minimum bond dimension measures how small two repeated matrices can be while reproducing every amplitude of the periodic W-state.",
+      "statement": "For every positive integer $n$, is $d(n)=\\lfloor n/2\\rfloor+1$, where $d(n)$ is the least bond dimension of a translation-invariant matrix product state representation of the normalized $n$-qubit W-state with periodic boundary conditions? This equality requires both attainment at $\\lfloor n/2\\rfloor+1$ and the lower bound $d\\ge\\lfloor n/2\\rfloor+1$ for every such representation of bond dimension $d$.",
+      "title": "The Klimov–Sengupta–Biamonte conjecture on the minimum periodic W-state bond dimension"
+    },
+    "zh": {
+      "contribution": "目标用候选维数可达到与每个可行表示都满足下界这两项义务，形式化问题 4 的全称等式。",
+      "credit": "Petr Klimov、Richik Sengupta 与 Jacob Biamonte 在定理 1 给出上界，并在问题 4 询问最优性。固定版本的 Trureturing 声明给出七比特反例。",
+      "motivation": "周期边界下，所有格点共用同一对矩阵。最小键维数衡量再现归一化 W 态全部振幅所需的最小矩阵尺寸。",
+      "statement": "对每个正整数 $n$，设 $d(n)$ 为归一化的 $n$ 比特 W 态在周期边界条件下的平移不变矩阵乘积态表示的最小键维数。是否恒有 $d(n)=\\lfloor n/2\\rfloor+1$？这个等式要求存在键维数恰为 $\\lfloor n/2\\rfloor+1$ 的表示，并且每个这样的表示的键维数 $d$ 均满足 $d\\ge\\lfloor n/2\\rfloor+1$。",
+      "title": "Klimov、Sengupta 与 Biamonte 关于周期边界 W 态最小键维数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-201026-CFE3-KlimovWStateTIMPSBondDimension",
+  "review_scope": {
+    "boundary_cases": "At n = 1 the scalar pair [0], [1] gives dimension 1. At positive n a zero-dimensional pair has trace zero on a weight-one word and is infeasible.",
+    "correspondence": {
+      "conclusion": "The formal proposition asserts feasibility at ⌊n/2⌋+1 and the bound ⌊n/2⌋+1 ≤ d for all feasible dimensions d.",
+      "correspondence": "Fin n indexes the paper’s n sites in order and Fin 2 supplies its binary letters. The Lean natural quotient n / 2 represents the floor of n divided by two.",
+      "definitions": "Section 2, Definition 2 and Eq. (5) give the shared complex pair and ordered trace. Definitions 3–5 and Eqs. (7)–(8) give the normalized state, representations and the minimum.",
+      "hypotheses": "For every positive n, the candidates are all pairs of like-sized complex matrices reproducing the W-state by periodic traces for every binary word.",
+      "reviewer": "site-review-ptORKyroLUghHEcnxF-cHNpf72mH43whtA7zgL-dEtI",
+      "scope": "The exact universal equality in Problem 4 is the target. Its separate final sentence asks whether d(6) = 4.",
+      "source_statement": "Klimov, Sengupta and Biamonte, arXiv:2306.16456v2, §4 p. 17, Problem 4, first two sentences. The related lower-bound conjecture is in §3 p. 9 after Theorem 1."
+    },
+    "dependencies": "The target uses the imported Mathlib operations on matrices, lists, finite sums, real square roots and complex casts. Equation (8) supplies their mathematical interpretation.",
+    "domains": "Lengths and dimensions use natural numbers, with positive n. Words are indexed binary sequences, and the pair consists of complex square matrices.",
+    "nonvacuity": "Theorem 1 gives a representation of the specified dimension, with its normalization explained in §2. The candidate-size witness remains an explicit conjunct of the registered proposition.",
+    "preparer": "site-publication-876f3538714c85674bc7289022012a3bbd326318",
+    "reviewer": "site-review-ptORKyroLUghHEcnxF-cHNpf72mH43whtA7zgL-dEtI",
+    "source_sha256": "a4e761ff3d94bb96d329532399676bd405a8ec298fc1a5339be9199a4215d179",
+    "target_digest": "0a43d98a21ca72e142fc1d1f7dc7b1646b27f157cd4f8d7bbe0f1f13f54db61a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Petr Klimov",
+      "Richik Sengupta",
+      "Jacob Biamonte"
+    ],
+    "locator": "§3, p. 9, conjecture in the paragraph after the proof of Theorem 1. §4, p. 17, Problem 4, the universal equality $d(n)=\\lfloor n/2\\rfloor+1$.",
+    "path": "README.md",
+    "prior_credit": "Klimov, Sengupta and Biamonte give the upper bound in Theorem 1. The pinned Trureturing declaration D5.S3.Quantum.SpinChains.WStateTIMPSBondDimension.result verifies a periodic, translation-invariant representation at $n=7$ with dimension $3$. This disproves the universal equality, which predicts $4$ at $n=7$.",
+    "revision": "876f3538714c85674bc7289022012a3bbd326318",
+    "sha256": "a4e761ff3d94bb96d329532399676bd405a8ec298fc1a5339be9199a4215d179"
+  },
+  "source_digest": "a4e761ff3d94bb96d329532399676bd405a8ec298fc1a5339be9199a4215d179",
+  "sources": {
+    "README.md": {
+      "sha256": "a4e761ff3d94bb96d329532399676bd405a8ec298fc1a5339be9199a4215d179"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Trace\nimport Mathlib.LinearAlgebra.Matrix.Notation\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Analysis.Real.Sqrt\nimport Mathlib.Data.Complex.Basic\n\n/-- The site-independent periodic trace formula for the normalized W-state (Eq. (8)). -/\ndef klimovWStateTIMPS (n d : ℕ) (A : Fin 2 → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ w : Fin n → Fin 2, Matrix.trace (List.ofFn fun i => A (w i)).prod =\n    if ∑ i, (w i : ℕ) = 1 then ((1 / Real.sqrt n : ℝ) : ℂ) else 0\n\n/-- The universal minimum-bond-dimension equality in Problem 4 of arXiv:2306.16456v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    (∃ A : Fin 2 → Matrix (Fin (n / 2 + 1)) (Fin (n / 2 + 1)) ℂ,\n      klimovWStateTIMPS n (n / 2 + 1) A) ∧\n    (∀ (d : ℕ) (A : Fin 2 → Matrix (Fin d) (Fin d) ℂ),\n      klimovWStateTIMPS n d A → n / 2 + 1 ≤ d)\n",
+    "state": "preparing",
+    "target_digest": "0a43d98a21ca72e142fc1d1f7dc7b1646b27f157cd4f8d7bbe0f1f13f54db61a"
+  },
+  "target_id": "proposition"
+}
