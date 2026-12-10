@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-201026-CFE3-KlimovWStateTIMPSBondDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, is $d(n)=\\lfloor n/2\\rfloor+1$, where $d(n)$ is the least bond dimension of a translation-invariant matrix product state representation of the normalized $n$-qubit W-state with periodic boundary conditions? This equality requires both attainment at $\\lfloor n/2\\rfloor+1$ and the lower bound $d\\ge\\lfloor n/2\\rfloor+1$ for every such representation of bond dimension $d$.",
+          "title": "The Klimov–Sengupta–Biamonte conjecture on the minimum periodic W-state bond dimension",
+          "value": "The conjecture tests whether a known construction attains the minimum matrix size at every order when two site-independent matrices have to reproduce all W-state amplitudes."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $d(n)$ 为归一化的 $n$ 比特 W 态在周期边界条件下的平移不变矩阵乘积态表示的最小键维数。是否恒有 $d(n)=\\lfloor n/2\\rfloor+1$？这个等式要求存在键维数恰为 $\\lfloor n/2\\rfloor+1$ 的表示，并且每个这样的表示的键维数 $d$ 均满足 $d\\ge\\lfloor n/2\\rfloor+1$。",
+          "title": "Klimov、Sengupta 与 Biamonte 关于周期边界 W 态最小键维数的猜想",
+          "value": "周期边界下，同一对矩阵必须再现 W 态的全部振幅。该猜想检验已知构造能否在每个阶数都达到最小矩阵尺寸。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Petr Klimov",
+          "Richik Sengupta",
+          "Jacob Biamonte"
+        ],
+        "locator": "§3, p. 9, conjecture in the paragraph after the proof of Theorem 1. §4, p. 17, Problem 4, the universal equality $d(n)=\\lfloor n/2\\rfloor+1$.",
+        "path": "README.md",
+        "prior_credit": "Klimov, Sengupta and Biamonte give the upper bound in Theorem 1. The pinned Trureturing declaration D5.S3.Quantum.SpinChains.WStateTIMPSBondDimension.result verifies a periodic, translation-invariant representation at $n=7$ with dimension $3$. This disproves the universal equality, which predicts $4$ at $n=7$.",
+        "revision": "876f3538714c85674bc7289022012a3bbd326318",
+        "sha256": "a4e761ff3d94bb96d329532399676bd405a8ec298fc1a5339be9199a4215d179"
+      },
+      "state": "preparing",
+      "target_digest": "0a43d98a21ca72e142fc1d1f7dc7b1646b27f157cd4f8d7bbe0f1f13f54db61a"
+    }
+  }
 }
