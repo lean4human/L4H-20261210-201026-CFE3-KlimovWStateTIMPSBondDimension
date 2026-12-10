@@ -24,6 +24,30 @@
           "value": "周期边界下，同一对矩阵必须再现 W 态的全部振幅。该猜想检验已知构造能否在每个阶数都达到最小矩阵尺寸。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 the scalar pair [0], [1] gives dimension 1. At positive n a zero-dimensional pair has trace zero on a weight-one word and is infeasible.",
+        "correspondence": {
+          "conclusion": "The formal proposition asserts feasibility at ⌊n/2⌋+1 and the bound ⌊n/2⌋+1 ≤ d for all feasible dimensions d.",
+          "correspondence": "Fin n indexes the paper’s n sites in order and Fin 2 supplies its binary letters. The Lean natural quotient n / 2 represents the floor of n divided by two.",
+          "definitions": "Section 2, Definition 2 and Eq. (5) give the shared complex pair and ordered trace. Definitions 3–5 and Eqs. (7)–(8) give the normalized state, representations and the minimum.",
+          "hypotheses": "For every positive n, the candidates are all pairs of like-sized complex matrices reproducing the W-state by periodic traces for every binary word.",
+          "reviewer": "site-review-ptORKyroLUghHEcnxF-cHNpf72mH43whtA7zgL-dEtI",
+          "scope": "The exact universal equality in Problem 4 is the target. Its separate final sentence asks whether d(6) = 4.",
+          "source_statement": "Klimov, Sengupta and Biamonte, arXiv:2306.16456v2, §4 p. 17, Problem 4, first two sentences. The related lower-bound conjecture is in §3 p. 9 after Theorem 1."
+        },
+        "dependencies": "The target uses the imported Mathlib operations on matrices, lists, finite sums, real square roots and complex casts. Equation (8) supplies their mathematical interpretation.",
+        "domains": "Lengths and dimensions use natural numbers, with positive n. Words are indexed binary sequences, and the pair consists of complex square matrices.",
+        "evidence": {
+          "audit_sha256": "1dab0ca3c12a8f8baf228a4f4989031585768f1caa03fa2b8eefac226590125b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5ef15ed833be7a2d8ec2030a6fdea9525d177d57e110da2a7c1ee05912dfc125"
+        },
+        "nonvacuity": "Theorem 1 gives a representation of the specified dimension, with its normalization explained in §2. The candidate-size witness remains an explicit conjunct of the registered proposition.",
+        "preparer": "site-publication-876f3538714c85674bc7289022012a3bbd326318",
+        "reviewer": "site-review-ptORKyroLUghHEcnxF-cHNpf72mH43whtA7zgL-dEtI",
+        "source_sha256": "a4e761ff3d94bb96d329532399676bd405a8ec298fc1a5339be9199a4215d179",
+        "target_digest": "0a43d98a21ca72e142fc1d1f7dc7b1646b27f157cd4f8d7bbe0f1f13f54db61a"
+      },
       "source": {
         "authors": [
           "Petr Klimov",
@@ -36,7 +60,7 @@
         "revision": "876f3538714c85674bc7289022012a3bbd326318",
         "sha256": "a4e761ff3d94bb96d329532399676bd405a8ec298fc1a5339be9199a4215d179"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0a43d98a21ca72e142fc1d1f7dc7b1646b27f157cd4f8d7bbe0f1f13f54db61a"
     }
   }
